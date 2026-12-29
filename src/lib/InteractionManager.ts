@@ -54,6 +54,14 @@ export class InteractionManager {
    */
   _longestInteractionMap: Map<number, Interaction> = new Map();
 
+  /**
+   * Event queues from `onINP()` instances sharing this manager that have not
+   * yet been processed on an idle turn, so attribution cleanup keeps their
+   * intersecting LoAFs.
+   */
+  _pendingEntries: (PerformanceEventTiming | PerformanceSoftNavigation)[][] =
+    [];
+
   _onBeforeProcessingEntry?: (entry: PerformanceEventTiming) => void;
 
   _onAfterProcessingINPCandidate?: (interaction: Interaction) => void;

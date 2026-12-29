@@ -147,13 +147,14 @@ export const onINP = (
       );
     };
 
-    let pendingEntries: (PerformanceEventTiming | PerformanceSoftNavigation)[] =
-      [];
+    const pendingEntries: (
+      PerformanceEventTiming | PerformanceSoftNavigation
+    )[] = [];
+    interactionManager._pendingEntries.push(pendingEntries);
     let idleQueued = false;
 
     const processPendingEntries = (forceReport = false) => {
-      const entries = pendingEntries;
-      pendingEntries = [];
+      const entries = pendingEntries.splice(0);
       for (const entry of entries) {
         if (entry.entryType === 'soft-navigation') {
           handleSoftNavEntry(entry as PerformanceSoftNavigation);
